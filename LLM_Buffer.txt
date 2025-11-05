@@ -1,0 +1,407 @@
+✅ 提取结果: {'power_kw': 10.0, 'voltage_out_v': 420, 'voltage_ac_rms_v': 500}
+⏱️ 调用耗时: 2.05s | 输入token=203 | 输出token=30
+MOSFET需承受电压电流: 420.00V, 29.77A
+所需电容容值: 0.001203F
+所需电感感值: 0.000233H
+所需电流采样电阻阻值: 0.019285ohm
+所需电压采样电阻阻值: 274066.153846ohm
+保险丝需具有的最小电压容量和电流容量: 1060.6601717798212V, 30.000000A
+所需浪涌电阻阻值: 4.419417ohm
+第 1 次选型尝试
+
+🔍 LLM输入token: 207, 输出token: 551, 耗时: 42.688s
+
+📤 LLM 原始输出：
+ 基于搜索结果，我现在可以为您提供完整的PFC电路BOM选型结果：
+
+- MOSFET型号: SIHP065N60E-BE3
+- MOSFET额定电压: 600 V
+- MOSFET额定电流: 40 A
+- 电容型号: B43610B5128M050
+- 电容额定容值: 0.0012 F (1200μF)
+- LCSC编码: 871-B43610B5128M050
+- 电感型号: PFC3819QM-231K07D-00
+- 电感额定感值: 0.00023 H (230μH)
+- 电流采样电阻型号: MSR5-0R02F1
+- 电流采样电阻阻值: 0.02 ohm
+- 电压采样电阻型号: HHV1WSJT-52-270K
+- 电压采样电阻阻值: 270000 ohm
+- 保险丝型号: LA120X301
+- 保险丝额定电压: 1200 V
+- 保险丝额定电流: 30 A
+- 浪涌电阻型号: TUW10J4R7E
+- 浪涌电阻阻值: 4.7 ohm
+- 选型理由: 所有选型均基于PFC电路设计要求，选择主流制造商产品，参数均满足或超过设计要求。MOSFET选择600V/40A规格提供足够余量；电容选择1200μF/450V电解电容；电感选择230μH功率电感；电流采样电阻选择0.02Ω/5W规格；电压采样电阻选择270kΩ/1W规格；保险丝选择1200V/30A半导体保险丝；浪涌电阻选择4.7Ω/10W线绕电阻。所有元件均为工业级标准产品，具有良好的可靠性和供货稳定性。
+✍ 正在生成选型报告...
+✍ 选型报告正文编辑中...
+⏱️ PDF生成耗时: 69.15s | 输入token=500 | 输出token=1594
+✅ 选型报告正文已生成！
+➡️ pdf生成尝试 1/5 ...
+✅ 选型报告已生成: pfc_selection_report.pdf
+最终状态: {'input': '请帮我设计一个pfc电路，电路工作在10kW，输出电压420V，输入电压500V', 'if_input_valid': True, 'iteration_count': 1, 'power_kw': 10.0, 'voltage_out_v': 420, 'voltage_ac_rms_v': 500, 'voltage': 420.0, 'current': 29.77, 'capacitance': 0.001203, 'inductance': 0.000233, 'resistance': 0.019285, 'resistance_v': 274066.153846, 'voltage_fuse': 1060.6601717798212, 'current_fuse': 30.0, 'resistance_NTC': 4.419417, 'mosfet_model': 'SIHP065N60E-BE3', 'capacitor_model': 'B43610B5128M050', 'capacitor_capacitance_rating': 0.0012, 'capacitor_voltage_rating': None, 'mosfet_voltage_rating': 600.0, 'mosfet_current_rating': 40.0, 'lcsc_code': '871-B43610B5128M050', 'inductor_model': 'PFC3819QM-231K07D-00', 'inductor_inductance_rating': 0.00023, 'resistance_model': 'MSR5-0R02F1', 'resistance_rating': 0.02, 'resistance_v_model': 'HHV1WSJT-52-270K', 'resistance_v_rating': 270000.0, 'fuse_model': 'LA120X301', 'fuse_voltage_rating': 1200.0, 'fuse_current_rating': 30.0, 'ntc_model': 'TUW10J4R7E', 'ntc_resistance_rating': 4.7, 'selection_reason': '所有选型均基于PFC电路设计要求，选择主流制造商产品，参数均满足或超过设计要求。MOSFET选择600V/40A规格提供足够余量；电容选择1200μF/450V电解电容；电感选择230μH功率电感；电流采样电阻选择0.02Ω/5W规格；电压采样电阻选择270kΩ/1W规格；保险丝选择1200V/30A半导体保险丝；浪涌电阻选择4.7Ω/10W线绕电阻。所有元件均为工业级标准产品，具有良好的可靠性和供货稳定性。', 'passed_check': False, 'output': '当前选型未通过校验，请重新选择器件。', 'understand_input': 203, 'understand_output': 30, 'understand_time': 2.051, 'search_input': 207, 'search_output': 551, 'search_time': 42.688, 'pdf_input': 500, 'pdf_output': 1594, 'pdf_time': 69.15210723876953}
+选型结果
+SIHP065N60E-BE3
+PFC3819QM-231K07D-00
+B43610B5128M050
+0.0012
+871-B43610B5128M050
+0.00023
+MSR5-0R02F1
+0.02
+HHV1WSJT-52-270K
+270000.0
+LA120X301
+TUW10J4R7E
+4.7
+✅ 找到符号: C3M0021120K，修改为: SIHP065N60E-BE3
+✅ 找到符号: C3M0021120K_1_0，修改为: SIHP065N60E-BE3_1_0
+✅ 已写入包含修改内容的文件：ProDoc_Sch-easyedapro_modified.kicad_sym
+✅ 找到符号: ST-50470UF450V01EC4326，修改为: B43610B5128M050
+✅ 找到符号: ST-50470UF450V01EC4326_1_0，修改为: B43610B5128M050_1_0
+✅ 已写入包含修改内容的文件：ProDoc_Sch-easyedapro_modified.kicad_sym
+✅ 找到符号: PQ59电感，修改为: PFC3819QM-231K07D-00
+✅ 找到符号: PQ59电感_1_0，修改为: PFC3819QM-231K07D-00_1_0
+✅ 已写入包含修改内容的文件：ProDoc_Sch-easyedapro_modified.kicad_sym
+✅ 找到符号: PA2512FKF7T0R02E，修改为: MSR5-0R02F1
+✅ 找到符号: PA2512FKF7T0R02E_1_0，修改为: MSR5-0R02F1_1_0
+✅ 已写入包含修改内容的文件：ProDoc_Sch-easyedapro_modified.kicad_sym
+✅ 找到符号: 电阻，修改为: HHV1WSJT-52-270K
+✅ 找到符号: 电阻_1_0，修改为: HHV1WSJT-52-270K_1_0
+✅ 已写入包含修改内容的文件：ProDoc_Sch-easyedapro_modified.kicad_sym
+✅ 找到符号: 0463020.ER，修改为: LA120X301
+✅ 找到符号: 0463020.ER_1_0，修改为: LA120X301_1_0
+✅ 已写入包含修改内容的文件：ProDoc_Sch-easyedapro_modified.kicad_sym
+✅ 找到符号: 10Ω ±20%_C122778，修改为: TUW10J4R7E
+✅ 找到符号: 10Ω ±20%_C122778_1_0，修改为: TUW10J4R7E_1_0
+✅ 已写入包含修改内容的文件：ProDoc_Sch-easyedapro_modified.kicad_sym
+文件加载成功！
+
+✅ 找到器件: Value=20mΩ, Reference=R7
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:PA2512FKF7T0R02E -> ProDoc_Sch-easyedapro_modified.kicad_sym:MSR5-0R02F1
+属性 Value 已更新为 0.02Ω
+属性 Manufacturer_Part 已更新为 MSR5-0R02F1
+🔍 所有属性：
+Reference = R7
+Value = 0.02Ω
+Footprint = ProDoc_Sch-easyedapro:RES-SMD_L6.4-W3.2-R2512
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20200824/C728331_C873F7470E5458A0F083BEB6B1EBF0B4.pdf
+Description = 阻值:20mΩ;精度:±1%;功率:3W;温度系数:±100ppm/°C;
+Manufacturer_Part = MSR5-0R02F1
+Manufacturer = YAGEO(国巨)
+Supplier_Part = C728331
+Supplier = LCSC
+LCSC_Part_Name = 20mΩ ±1% 3W
+
+✅ 找到器件: Value=C3M0021120K, Reference=Q2
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:C3M0021120K -> ProDoc_Sch-easyedapro_modified.kicad_sym:SIHP065N60E-BE3
+属性 Value 已更新为 SIHP065N60E-BE3
+属性 Manufacturer_Part 已更新为 SIHP065N60E-BE3
+属性 LCSC_Part_Name 已更新为 SIHP065N60E-BE3
+🔍 所有属性：
+Reference = Q2
+Value = SIHP065N60E-BE3
+Footprint = ProDoc_Sch-easyedapro:TO-247-4_L15.8-W5.0-P2.54-L
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20230504/5EB95768776780E8B4524F5A91D3627E.pdf
+Description = 
+Manufacturer_Part = SIHP065N60E-BE3
+Manufacturer = Wolfspeed
+Supplier_Part = C5713521
+Supplier = LCSC
+LCSC_Part_Name = SIHP065N60E-BE3
+
+✅ 找到器件: Value=470uF, Reference=C14
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:ST-50470UF450V01EC4326 -> ProDoc_Sch-easyedapro_modified.kicad_sym:B43610B5128M050
+属性 Value 已更新为 0.0012F
+属性 Manufacturer_Part 已更新为 B43610B5128M050
+属性 LCSC_Part_Name 已更新为 871-B43610B5128M050
+属性 Description 已更新为 B43610B5128M050,0.0012F
+🔍 所有属性：
+Reference = C14
+Value = 0.0012F
+Footprint = ProDoc_Sch-easyedapro:CAP-TH_BD35.0-P10.00-D2.3-FD
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20220414/2246BE5B19AEC50306F31C43D12EB62F.pdf
+Description = B43610B5128M050,0.0012F
+Manufacturer_Part = B43610B5128M050
+Manufacturer = KNSCHA(科尼盛)
+Supplier_Part = C2992585
+Supplier = LCSC
+LCSC_Part_Name = 871-B43610B5128M050
+
+✅ 找到器件: Value=330kΩ, Reference=R91
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:电阻 -> ProDoc_Sch-easyedapro_modified.kicad_sym:HHV1WSJT-52-270K
+属性 Value 已更新为 270000.0Ω
+属性 Manufacturer_Part 已更新为 HHV1WSJT-52-270K
+🔍 所有属性：
+Reference = R91
+Value = 270000.0Ω
+Footprint = ProDoc_Sch-easyedapro:R0805
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf
+Description = 
+Manufacturer_Part = HHV1WSJT-52-270K
+Manufacturer = UNI-ROYAL(厚声)
+Supplier_Part = C17929
+Supplier = LCSC
+LCSC_Part_Name = 330kΩ ±1% 250mW 厚膜电阻
+
+✅ 找到器件: Value=MF72 10D15, Reference=R11
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:10Ω ±20%_C122778 -> ProDoc_Sch-easyedapro_modified.kicad_sym:TUW10J4R7E
+属性 Description 已更新为 4.7Ω
+属性 Value 已更新为 TUW10J4R7E
+属性 Manufacturer_Part 已更新为 TUW10J4R7E
+🔍 所有属性：
+Reference = R11
+Value = TUW10J4R7E
+Footprint = ProDoc_Sch-easyedapro:RES-TH_L17.5-W6.0-P7.50-D1.0-S2.00
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20170721/C122778_1500627496269835254.pdf
+Description = 4.7Ω
+Manufacturer_Part = TUW10J4R7E
+Manufacturer = 时恒
+Supplier_Part = C122778
+Supplier = LCSC
+LCSC_Part_Name = 10Ω 电阻精度:±20% 3200K
+
+✅ 找到器件: Value=330kΩ, Reference=R88
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:电阻 -> ProDoc_Sch-easyedapro_modified.kicad_sym:HHV1WSJT-52-270K
+属性 Value 已更新为 270000.0Ω
+属性 Manufacturer_Part 已更新为 HHV1WSJT-52-270K
+🔍 所有属性：
+Reference = R88
+Value = 270000.0Ω
+Footprint = ProDoc_Sch-easyedapro:R0805
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf
+Description = 
+Manufacturer_Part = HHV1WSJT-52-270K
+Manufacturer = UNI-ROYAL(厚声)
+Supplier_Part = C17929
+Supplier = LCSC
+LCSC_Part_Name = 330kΩ ±1% 250mW 厚膜电阻
+
+✅ 找到器件: Value=0463020.ER, Reference=F1
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:0463020.ER -> ProDoc_Sch-easyedapro_modified.kicad_sym:LA120X301
+属性 Description 已更新为 电压等级1200.0V, 电流等级30.0A
+属性 Value 已更新为 LA120X301
+属性 Manufacturer_Part 已更新为 LA120X301
+🔍 所有属性：
+Reference = F1
+Value = LA120X301
+Footprint = ProDoc_Sch-easyedapro:FUSE-SMD_L10.1-W3.1
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20180709/C187581_00E8FABFF3CF2DC8CD9A5381530BF9F6.pdf
+Description = 电压等级1200.0V, 电流等级30.0A
+Manufacturer_Part = LA120X301
+Manufacturer = Littelfuse(美国力特)
+Supplier_Part = C187581
+Supplier = LCSC
+LCSC_Part_Name = 250V贴片式保险丝
+
+✅ 找到器件: Value=340kΩ, Reference=R95
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:电阻 -> ProDoc_Sch-easyedapro_modified.kicad_sym:HHV1WSJT-52-270K
+属性 Value 已更新为 270000.0Ω
+属性 Manufacturer_Part 已更新为 HHV1WSJT-52-270K
+🔍 所有属性：
+Reference = R95
+Value = 270000.0Ω
+Footprint = ProDoc_Sch-easyedapro:R0805
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20140616/1457707091974.pdf
+Description = 
+Manufacturer_Part = HHV1WSJT-52-270K
+Manufacturer = FH(风华)
+Supplier_Part = C310348
+Supplier = LCSC
+LCSC_Part_Name = 厚膜电阻 340kΩ ±1% 250mW
+
+✅ 找到器件: Value=C3M0021120K, Reference=Q1
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:C3M0021120K -> ProDoc_Sch-easyedapro_modified.kicad_sym:SIHP065N60E-BE3
+属性 Value 已更新为 SIHP065N60E-BE3
+属性 Manufacturer_Part 已更新为 SIHP065N60E-BE3
+属性 LCSC_Part_Name 已更新为 SIHP065N60E-BE3
+🔍 所有属性：
+Reference = Q1
+Value = SIHP065N60E-BE3
+Footprint = ProDoc_Sch-easyedapro:TO-247-4_L15.8-W5.0-P2.54-L
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20230504/5EB95768776780E8B4524F5A91D3627E.pdf
+Description = 
+Manufacturer_Part = SIHP065N60E-BE3
+Manufacturer = Wolfspeed
+Supplier_Part = C5713521
+Supplier = LCSC
+LCSC_Part_Name = SIHP065N60E-BE3
+
+✅ 找到器件: Value=MF72 10D15, Reference=R13
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:10Ω ±20%_C122778 -> ProDoc_Sch-easyedapro_modified.kicad_sym:TUW10J4R7E
+属性 Description 已更新为 4.7Ω
+属性 Value 已更新为 TUW10J4R7E
+属性 Manufacturer_Part 已更新为 TUW10J4R7E
+🔍 所有属性：
+Reference = R13
+Value = TUW10J4R7E
+Footprint = ProDoc_Sch-easyedapro:RES-TH_L17.5-W6.0-P7.50-D1.0-S2.00
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20170721/C122778_1500627496269835254.pdf
+Description = 4.7Ω
+Manufacturer_Part = TUW10J4R7E
+Manufacturer = 时恒
+Supplier_Part = C122778
+Supplier = LCSC
+LCSC_Part_Name = 10Ω 电阻精度:±20% 3200K
+
+✅ 找到器件: Value=20mΩ, Reference=R9
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:PA2512FKF7T0R02E -> ProDoc_Sch-easyedapro_modified.kicad_sym:MSR5-0R02F1
+属性 Value 已更新为 0.02Ω
+属性 Manufacturer_Part 已更新为 MSR5-0R02F1
+🔍 所有属性：
+Reference = R9
+Value = 0.02Ω
+Footprint = ProDoc_Sch-easyedapro:RES-SMD_L6.4-W3.2-R2512
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20200824/C728331_C873F7470E5458A0F083BEB6B1EBF0B4.pdf
+Description = 阻值:20mΩ;精度:±1%;功率:3W;温度系数:±100ppm/°C;
+Manufacturer_Part = MSR5-0R02F1
+Manufacturer = YAGEO(国巨)
+Supplier_Part = C728331
+Supplier = LCSC
+LCSC_Part_Name = 20mΩ ±1% 3W
+
+✅ 找到器件: Value=~, Reference=L4
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:PQ59电感 -> ProDoc_Sch-easyedapro_modified.kicad_sym:PFC3819QM-231K07D-00
+属性 Value 已更新为 0.00023H
+🔍 所有属性：
+Reference = L4
+Value = 0.00023H
+Footprint = ProDoc_Sch-easyedapro:
+Datasheet = 
+Description = 
+Check = false
+
+✅ 找到器件: Value=330kΩ, Reference=R89
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:电阻 -> ProDoc_Sch-easyedapro_modified.kicad_sym:HHV1WSJT-52-270K
+属性 Value 已更新为 270000.0Ω
+属性 Manufacturer_Part 已更新为 HHV1WSJT-52-270K
+🔍 所有属性：
+Reference = R89
+Value = 270000.0Ω
+Footprint = ProDoc_Sch-easyedapro:R0805
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf
+Description = 
+Manufacturer_Part = HHV1WSJT-52-270K
+Manufacturer = UNI-ROYAL(厚声)
+Supplier_Part = C17929
+Supplier = LCSC
+LCSC_Part_Name = 330kΩ ±1% 250mW 厚膜电阻
+
+✅ 找到器件: Value=470uF, Reference=C15
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:ST-50470UF450V01EC4326 -> ProDoc_Sch-easyedapro_modified.kicad_sym:B43610B5128M050
+属性 Value 已更新为 0.0012F
+属性 Manufacturer_Part 已更新为 B43610B5128M050
+属性 LCSC_Part_Name 已更新为 871-B43610B5128M050
+属性 Description 已更新为 B43610B5128M050,0.0012F
+🔍 所有属性：
+Reference = C15
+Value = 0.0012F
+Footprint = ProDoc_Sch-easyedapro:CAP-TH_BD35.0-P10.00-D2.3-FD
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20220414/2246BE5B19AEC50306F31C43D12EB62F.pdf
+Description = B43610B5128M050,0.0012F
+Manufacturer_Part = B43610B5128M050
+Manufacturer = KNSCHA(科尼盛)
+Supplier_Part = C2992585
+Supplier = LCSC
+LCSC_Part_Name = 871-B43610B5128M050
+
+✅ 找到器件: Value=330kΩ, Reference=R90
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:电阻 -> ProDoc_Sch-easyedapro_modified.kicad_sym:HHV1WSJT-52-270K
+属性 Value 已更新为 270000.0Ω
+属性 Manufacturer_Part 已更新为 HHV1WSJT-52-270K
+🔍 所有属性：
+Reference = R90
+Value = 270000.0Ω
+Footprint = ProDoc_Sch-easyedapro:R0805
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf
+Description = 
+Manufacturer_Part = HHV1WSJT-52-270K
+Manufacturer = UNI-ROYAL(厚声)
+Supplier_Part = C17929
+Supplier = LCSC
+LCSC_Part_Name = 330kΩ ±1% 250mW 厚膜电阻
+
+✅ 找到器件: Value=20mΩ, Reference=R8
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:PA2512FKF7T0R02E -> ProDoc_Sch-easyedapro_modified.kicad_sym:MSR5-0R02F1
+属性 Value 已更新为 0.02Ω
+属性 Manufacturer_Part 已更新为 MSR5-0R02F1
+🔍 所有属性：
+Reference = R8
+Value = 0.02Ω
+Footprint = ProDoc_Sch-easyedapro:RES-SMD_L6.4-W3.2-R2512
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20200824/C728331_C873F7470E5458A0F083BEB6B1EBF0B4.pdf
+Description = 阻值:20mΩ;精度:±1%;功率:3W;温度系数:±100ppm/°C;
+Manufacturer_Part = MSR5-0R02F1
+Manufacturer = YAGEO(国巨)
+Supplier_Part = C728331
+Supplier = LCSC
+LCSC_Part_Name = 20mΩ ±1% 3W
+
+✅ 找到器件: Value=470uF, Reference=C16
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:ST-50470UF450V01EC4326 -> ProDoc_Sch-easyedapro_modified.kicad_sym:B43610B5128M050
+属性 Value 已更新为 0.0012F
+属性 Manufacturer_Part 已更新为 B43610B5128M050
+属性 LCSC_Part_Name 已更新为 871-B43610B5128M050
+属性 Description 已更新为 B43610B5128M050,0.0012F
+🔍 所有属性：
+Reference = C16
+Value = 0.0012F
+Footprint = ProDoc_Sch-easyedapro:CAP-TH_BD35.0-P10.00-D2.3-FD
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20220414/2246BE5B19AEC50306F31C43D12EB62F.pdf
+Description = B43610B5128M050,0.0012F
+Manufacturer_Part = B43610B5128M050
+Manufacturer = KNSCHA(科尼盛)
+Supplier_Part = C2992585
+Supplier = LCSC
+LCSC_Part_Name = 871-B43610B5128M050
+
+✅ 找到器件: Value=340kΩ, Reference=R96
+🛠 正在更新 lib_id：ProDoc_Sch-easyedapro:电阻 -> ProDoc_Sch-easyedapro_modified.kicad_sym:HHV1WSJT-52-270K
+属性 Value 已更新为 270000.0Ω
+属性 Manufacturer_Part 已更新为 HHV1WSJT-52-270K
+🔍 所有属性：
+Reference = R96
+Value = 270000.0Ω
+Footprint = ProDoc_Sch-easyedapro:R0805
+Datasheet = https://atta.szlcsc.com/upload/public/pdf/source/20140616/1457707091974.pdf
+Description = 
+Manufacturer_Part = HHV1WSJT-52-270K
+Manufacturer = FH(风华)
+Supplier_Part = C310348
+Supplier = LCSC
+LCSC_Part_Name = 厚膜电阻 340kΩ ±1% 250mW
+找到(lib_symbols) section
+已将符号名从 SIHP065N60E-BE3 改为 ProDoc_Sch-easyedapro_modified.kicad_sym:SIHP065N60E-BE3
+从元件库中提取 SIHP065N60E-BE3 符号信息.
+将 ProDoc_Sch-easyedapro_modified.kicad_sym:SIHP065N60E-BE3 插入原理图
+符号 ProDoc_Sch-easyedapro_modified.kicad_sym:SIHP065N60E-BE3 已经存在，跳过！
+找到(lib_symbols) section
+已将符号名从 B43610B5128M050 改为 ProDoc_Sch-easyedapro_modified.kicad_sym:B43610B5128M050
+从元件库中提取 B43610B5128M050 符号信息.
+将 ProDoc_Sch-easyedapro_modified.kicad_sym:B43610B5128M050 插入原理图
+符号 ProDoc_Sch-easyedapro_modified.kicad_sym:B43610B5128M050 已经存在，跳过！
+找到(lib_symbols) section
+已将符号名从 PFC3819QM-231K07D-00 改为 ProDoc_Sch-easyedapro_modified.kicad_sym:PFC3819QM-231K07D-00
+从元件库中提取 PFC3819QM-231K07D-00 符号信息.
+将 ProDoc_Sch-easyedapro_modified.kicad_sym:PFC3819QM-231K07D-00 插入原理图
+符号 ProDoc_Sch-easyedapro_modified.kicad_sym:PFC3819QM-231K07D-00 已经存在，跳过！
+找到(lib_symbols) section
+已将符号名从 MSR5-0R02F1 改为 ProDoc_Sch-easyedapro_modified.kicad_sym:MSR5-0R02F1
+从元件库中提取 MSR5-0R02F1 符号信息.
+将 ProDoc_Sch-easyedapro_modified.kicad_sym:MSR5-0R02F1 插入原理图
+符号 ProDoc_Sch-easyedapro_modified.kicad_sym:MSR5-0R02F1 已经存在，跳过！
+找到(lib_symbols) section
+已将符号名从 HHV1WSJT-52-270K 改为 ProDoc_Sch-easyedapro_modified.kicad_sym:HHV1WSJT-52-270K
+从元件库中提取 HHV1WSJT-52-270K 符号信息.
+将 ProDoc_Sch-easyedapro_modified.kicad_sym:HHV1WSJT-52-270K 插入原理图
+符号 ProDoc_Sch-easyedapro_modified.kicad_sym:HHV1WSJT-52-270K 已经存在，跳过！
+找到(lib_symbols) section
+已将符号名从 LA120X301 改为 ProDoc_Sch-easyedapro_modified.kicad_sym:LA120X301
+从元件库中提取 LA120X301 符号信息.
+将 ProDoc_Sch-easyedapro_modified.kicad_sym:LA120X301 插入原理图
+符号 ProDoc_Sch-easyedapro_modified.kicad_sym:LA120X301 已经存在，跳过！
+找到(lib_symbols) section
+已将符号名从 TUW10J4R7E 改为 ProDoc_Sch-easyedapro_modified.kicad_sym:TUW10J4R7E
+从元件库中提取 TUW10J4R7E 符号信息.
+将 ProDoc_Sch-easyedapro_modified.kicad_sym:TUW10J4R7E 插入原理图
+符号 ProDoc_Sch-easyedapro_modified.kicad_sym:TUW10J4R7E 已经存在，跳过！
+PDF PATH:C:\Users\Neo\Desktop\Python\DeltaCup\kicad_assistant\pfc_selection_report.pdf

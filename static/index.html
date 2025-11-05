@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEBOT电路智能设计助手</title>
+    <!-- 替换为 BootCDN 稳定链接，优先加载 Bootstrap 核心样式 -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.css">
+    <!-- 自定义样式在 Bootstrap 之后加载，保证优先级 -->
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 1rem;
+        }
+        .app-container {
+            max-width: 900px;
+            margin: 0 auto; /* 保证容器居中 */
+        }
+        .card {
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+            border: none;
+        }
+        .card-header {
+            background-color: #0d6efd;
+            color: white;
+            font-weight: 600;
+            border-radius: 8px 8px 0 0 !important;
+        }
+        .response-area {
+            min-height: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+        }
+        .action-buttons {
+            margin-top: 20px;
+        }
+        /* 强制标题居中，双重保障 */
+        .title-center {
+            text-align: center !important;
+            margin-bottom: 1.5rem !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container app-container">
+        <!-- 标题区域添加专属类，确保居中 -->
+        <div class="title-center">
+            <h1 class="display-5 fw-bold text-primary">
+                <i class="bi bi-cpu"></i> PEBOT电路智能设计助手
+            </h1>
+            <p class="lead text-muted">基于大语言模型的电路优化辅助工具</p>
+        </div>
+        <!-- 输入区域 -->
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-input-cursor-text"></i> 输入文字
+            </div>
+            <div class="card-body">
+                <textarea id="textInput" class="form-control" rows="4"
+                          placeholder="请输入对电路图的优化要求..."></textarea>
+            </div>
+        </div>
+        <!-- 操作按钮 -->
+        <div class="d-flex justify-content-between mb-4">
+            <button id="clearTextBtn" class="btn btn-outline-danger">
+                <i class="bi bi-x-lg"></i> 清除文字
+            </button>
+            <button id="submitBtn" class="btn btn-primary px-4">
+                <i class="bi bi-send"></i> 提交
+            </button>
+        </div>
+        <!-- 大模型回答 -->
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-robot"></i> 大模型回答
+            </div>
+            <div class="card-body">
+                <div id="responseArea" class="response-area">
+                    <div class="text-center text-muted p-4">
+                        等待处理结果...
+                    </div>
+                </div>
+                <div id="resultFile" class="mt-3 d-none">
+                    <div class="alert alert-success d-flex align-items-center">
+                        <i class="bi bi-file-earmark-text fs-4 me-3"></i>
+                        <div>
+                            结果文件已生成: <span id="outputFilename"></span>
+                        </div>
+                        <button id="openFileBtn" class="btn btn-sm btn-primary ms-auto">
+                            <i class="bi bi-box-arrow-up-right"></i> 打开文件
+                        </button>
+                    </div>
+                </div>
+                <div id="pdfFile" class="mt-3 d-none">
+                    <div class="alert alert-info d-flex align-items-center">
+                        <i class="bi bi-file-pdf fs-4 me-3"></i>
+                        <div>
+                            PDF文件已生成: <span id="pdfFilename"></span>
+                        </div>
+                        <button id="openPdfBtn" class="btn btn-sm btn-info ms-auto">
+                            <i class="bi bi-box-arrow-up-right"></i> 打开PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 底部按钮 -->
+        <div class="d-flex justify-content-between action-buttons">
+            <button id="newConversationBtn" class="btn btn-primary">
+                <i class="bi bi-plus-lg"></i> 新对话
+            </button>
+        </div>
+        <footer class="mt-5 text-center text-muted">
+            <p>PEBOT电路智能设计助手 - 基于大语言模型的电路辅助设计系统</p>
+        </footer>
+    </div>
+    <script>
+        // 会话管理
+        let sessionId = localStorage.getItem('kiCadSessionId') || '';
+        // DOM 元素
+        const textInput = document.getElementById('textInput');
+        const responseArea = document.getElementById('responseArea');
+        const resultFile = document.getElementById('resultFile');
+        const outputFilename = document.getElementById('outputFilename');
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('clearTextBtn').addEventListener('click', clearText);
+            document.getElementById('submitBtn').addEventListener('click', submitForm);
+            document.getElementById('newConversationBtn').addEventListener('click', newConversation);
+            document.getElementById('openFileBtn').addEventListener('click', openDesignFile);
+            document.getElementById('openPdfBtn').addEventListener('click', openPdfFile);
+            if (sessionId) checkSession();
+        });
+        function openDesignFile() {
+            if (!sessionId) return;
+            fetch('/open_file', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Session-ID': sessionId
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) alert('打开文件失败：' + data.error);
+            })
+            .catch(err => alert('打开文件失败：' + err));
+        }
+        function openPdfFile() {
+            if (!sessionId) return;
+            fetch('/open_pdf', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Session-ID': sessionId
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) alert('打开PDF失败：' + data.error);
+            })
+            .catch(err => alert('打开PDF失败：' + err));
+        }
+        function clearText() {
+            textInput.value = '';
+        }
+        function newConversation() {
+            clearText();
+            responseArea.innerHTML = '<div class="text-center text-muted p-4">等待处理结果...</div>';
+            resultFile.classList.add('d-none');
+            document.getElementById('pdfFile').classList.add('d-none');
+            fetch('/reset', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Session-ID': sessionId
+                }
+            });
+            sessionId = '';
+            localStorage.removeItem('kiCadSessionId');
+        }
+        /* ---------- 提交 ---------- */
+        function submitForm() {
+            const prompt = textInput.value.trim();
+            if (!prompt) {
+                alert('请输入指令');
+                return;
+            }
+            responseArea.innerHTML = '<div class="text-center p-4"><div class="spinner-border text-primary" role="status"></div><p class="mt-2">正在处理中，请稍候...</p></div>';
+            resultFile.classList.add('d-none');
+            const logInterval = setInterval(() => {
+                fetch('/stream_log')
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.log && data.log.length) {
+                            responseArea.innerHTML = `<pre style="white-space: pre-wrap; font-size: 0.9em;">${data.log.join('')}</pre>`;
+                            responseArea.scrollTop = responseArea.scrollHeight;
+                        }
+                    })
+                    .catch(() => clearInterval(logInterval));
+            }, 1000);
+            if (!sessionId) {
+                sessionId = crypto.randomUUID();
+                localStorage.setItem('kiCadSessionId', sessionId);
+            }
+            fetch('/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Session-ID': sessionId
+                },
+                body: JSON.stringify({ prompt })
+            })
+            .then(res => res.json())
+            .then(() => pollResponse())
+            .finally(() => clearInterval(logInterval));
+        }
+        function pollResponse() {
+            if (!sessionId) return;
+            fetch(`/poll?${Date.now()}`, { headers: { 'X-Session-ID': sessionId } })
+                .then(r => r.json())
+                .then(d => {
+                    if (d.buffer && d.buffer.length) {
+                        responseArea.innerHTML = d.buffer.map(l => `<div class="mb-2">${l}</div>`).join('');
+                        responseArea.scrollTop = responseArea.scrollHeight;
+                    }
+                    if (d.output_filename) {
+                        outputFilename.textContent = d.output_filename;
+                        resultFile.classList.remove('d-none');
+                    }
+                    if (d.pdf_filename) {
+                        document.getElementById('pdfFilename').textContent = d.pdf_filename;
+                        document.getElementById('pdfFile').classList.remove('d-none');
+                    } else {
+                        document.getElementById('pdfFile').classList.add('d-none');
+                    }
+                    if (!d.output_filename || !d.pdf_filename) {
+                        setTimeout(pollResponse, 1000);
+                    }
+                });
+        }
+        function checkSession() {
+            fetch(`/poll?${Date.now()}`, { headers: { 'X-Session-ID': sessionId } })
+                .then(r => r.json())
+                .then(d => {
+                    if (d.buffer && d.buffer.length) {
+                        responseArea.innerHTML = d.buffer.map(l => `<div class="mb-2">${l}</div>`).join('');
+                        if (d.output_filename) {
+                            outputFilename.textContent = d.output_filename;
+                            resultFile.classList.remove('d-none');
+                        }
+                    }
+                });
+        }
+    </script>
+</body>
+</html>
